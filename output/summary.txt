@@ -1,0 +1,52 @@
+NYC TAXI TRIPS: DATA ANALYSIS SUMMARY
+==============================================================
+Data: 6433 trips, 14 columns; pickups from 28 Feb 2019 to 31 Mar 2019
+
+DATA CLEANING LOG
+  - Exact duplicate rows removed: 0
+  - Blank 'payment' set to 'Unknown': 44
+  - Blank 'pickup_zone' set to 'Unknown': 26
+  - Blank 'dropoff_zone' set to 'Unknown': 45
+  - Blank 'pickup_borough' set to 'Unknown': 26
+  - Blank 'dropoff_borough' set to 'Unknown': 45
+  - Trips with 0 passengers removed: 96
+  - Trips with 0 distance removed: 50
+  - Trips with zero or negative duration removed: 0
+  - Trips faster than 80 mph removed: 10
+  Rows kept for analysis: 6277 of 6433 (97.6%)
+
+KEY NUMBERS
+  Average fare $13.02 (median $9.50); average distance 3.05 mi; average duration 14.5 min
+  Payment: credit card 71.3%, cash 28.3%, unknown 0.5%
+  Yellow vs green cabs: green 956 trips, avg fare $14.12; yellow 5321 trips, avg fare $12.82
+
+PATTERNS
+  Busiest hour: 18:00 (412 trips); quietest: 5:00 (51 trips)
+  Slowest hour: 16:00 (10.0 mph); fastest: 5:00 (19.2 mph)
+  Busiest weekday: Friday; quietest: Monday
+  Top pickup zone: Midtown Center (226 trips); top 10 zones cover 30.3% of all trips
+  Pickups by borough: Manhattan 5163 (avg fare $11.14), Queens 629 (avg fare $25.21), Brooklyn 374 (avg fare $16.46), Bronx 96 (avg fare $20.54)
+
+RELATIONSHIPS
+  distance vs fare r = 0.96;  duration vs fare r = 0.89;  fare vs tip r = 0.47
+  Tipping (credit-card trips only, n = 4473): average tip 23.8% of fare; highest in 'Late evening (21-23)' (25.5%), lowest in 'Morning (6-11)' (22.3%)
+  Tip by trip length: Short (<1 mi) 30.1%, Medium (1-3 mi) 24.4%, Long (3-6 mi) 19.1%, Very long (6+ mi) 16.0%
+
+LIMITATIONS
+  - Cash tips are recorded as $0 in this data, so tip analysis uses credit-card trips only.
+  - The file is a sample of 6,433 trips from one month, so patterns may not hold for the whole city or year.
+  - Relationships found here are correlations, not proof of cause.
+
+TOP 10 PICKUP ZONES
+                              trips  avg_fare  avg_distance
+pickup_zone                                                
+Midtown Center                  226     12.22          2.59
+Upper East Side South           207      8.73          1.64
+Clinton East                    204     10.32          2.09
+Penn Station/Madison Sq West    203     11.72          2.23
+Midtown East                    194     10.88          2.21
+Upper East Side North           182      9.10          1.72
+Times Sq/Theatre District       179     12.52          2.71
+Union Sq                        176     11.00          2.21
+Lincoln Square East             174     11.10          2.39
+Murray Hill                     159     11.04          2.27
